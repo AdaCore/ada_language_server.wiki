@@ -9,7 +9,13 @@ But not all token types and modifier combination are visually distinguishable th
 
 Users are welcome to [customize colors](https://code.visualstudio.com/docs/getstarted/themes#_customizing-a-color-theme) to visualize more token types and modifier combinations. This guide provides more details for this and a customization example.
 
-In addition to semantic highlighting, users can customize syntax highlighting for keywords, strings, comments or numbers: syntax highlighting will be used for those when the corresponding tokens are not associated with any modifier.
+In addition to semantic highlighting, users can customize syntax highlighting for keywords, strings, comments or numbers: syntax highlighting will be used for those when the corresponding tokens are not associated with any modifier. Syntax highlighting customization should be made via TextMate rules, which associate _scopes_ and a given style (color, font etc.). 
+
+You can use the [Developer: Inspect editor tokens and scopes](https://www.youtube.com/watch?v=mC_htrJ1QPg&ab_channel=Code2020) command to know the scope of a given token (see the screenshot below). 
+
+<img src="https://user-images.githubusercontent.com/5286422/181008026-c9587f01-362e-49b5-9d8d-b360f4845e08.png" width="400" />
+
+You can also find more documentation about TextMat scopes [here](https://macromates.com/manual/en/language_grammars).
 
 ## Supported token types
 
@@ -72,7 +78,7 @@ Open `settings.json` and append next:
             {
                 "scope": "keyword",
                 "settings": {
-                    "foreground": "#ce7ee2"
+                    "foreground": "#569cd6"
                 },
             },
             {
@@ -84,19 +90,19 @@ Open `settings.json` and append next:
             {
                 "scope": "comment",
                 "settings": {
-                    "foreground": "#cacac2"
+                    "foreground":  "#6A9955"
                 },
             },
             {
                 "scope": "constant.numeric",
                 "settings": {
-                    "foreground": "#e29398",
+                    "foreground": "#b5cea8",
                 },
             },
             {
                 "scope": "string",
                 "settings": {
-                    "foreground": "#fdeb83",
+                    "foreground": "#ce9178",
                 },
             }
         ]
