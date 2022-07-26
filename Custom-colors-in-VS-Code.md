@@ -5,9 +5,11 @@ Since 23.0.6 Ada Language Server provides
 The VS Code extension leverages it to colorize source code by mapping semantic colors to predefined "TextMate scopes".
 See `semanticTokenScope` in the
 [package.json](https://github.com/AdaCore/ada_language_server/blob/master/integration/vscode/ada/package.json).
-But not all token types and modifier combination are visual distinguishable this way.
+But not all token types and modifier combination are visually distinguishable this way.
 
 Users are welcome to [customize colors](https://code.visualstudio.com/docs/getstarted/themes#_customizing-a-color-theme) to visualize more token types and modifier combinations. This guide provides more details for this and a customization example.
+
+In addition to semantic highlighting, users can customize syntax highlighting for keywords, strings, comments or numbers: syntax highlighting will be used for those when the corresponding tokens are not associated with any modifier.
 
 ## Supported token types
 
@@ -64,6 +66,43 @@ This example is based on Dark+ color theme. We have:
 Open `settings.json` and append next:
 
 ```json
+    //  Syntax highlighting
+    "editor.tokenColorCustomizations": {
+        "textMateRules": [
+            {
+                "scope": "keyword",
+                "settings": {
+                    "foreground": "#ce7ee2"
+                },
+            },
+            {
+                "scope": "entity.name.operator",
+                "settings": {
+                    "foreground": "#cebff5",
+                },
+            },
+            {
+                "scope": "comment",
+                "settings": {
+                    "foreground": "#cacac2"
+                },
+            },
+            {
+                "scope": "constant.numeric",
+                "settings": {
+                    "foreground": "#e29398",
+                },
+            },
+            {
+                "scope": "string",
+                "settings": {
+                    "foreground": "#fdeb83",
+                },
+            }
+        ]
+    }
+
+    //  Semantic highlighting
     "editor.semanticTokenColorCustomizations": {
         "[Default Dark+]": {
             "rules": {
