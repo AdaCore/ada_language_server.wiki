@@ -162,8 +162,19 @@ the subprogram requires.
 
 ## Build hello_world
 
-Next, you'll create a `tasks.json` file to tell VS Code how to build
-(compile) the program. This task will invoke the `gprbuild` tool to
+To build a simple project, you can use the `ada: Build current project` 
+predefined task. Predefined tasks are VS Code tasks that are created
+by the extension itself.
+
+To do that, just invoke the VS Code `Command Palette` via the 'Ctrl+Shift+B'
+shortcut (or `Cmd+Shift+B` on Mac OS): then search for the `Run Task`
+command and type `gprbuild`. Clicking on the `gprbuild` entry will show
+you all the gprbuild related tasks, in particular the `ada: Build current project`
+one. Select it and press ENTER (or click on it) to actually build your project.
+
+If your are dealing with a complex project, that requires different build steps or 
+more advanved options, you can create a custom `tasks.json` file to tell VS Code 
+how to build (compile) the program. This task will invoke the `gprbuild` tool to
 create an executable file from the source code.
 
 It's important to have `hello_world.adb` open in the editor because
