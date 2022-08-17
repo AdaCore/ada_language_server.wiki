@@ -278,10 +278,8 @@ type **Preferences: Open Keyboard Shortcuts (JSON)**
 Next, you'll create a `launch.json` file to configure VS Code to launch
 the GDB debugger when you press `F5` to debug the program.
 
-Our extension doesn't provide debugging facilities, but you can use
-third-party debug extensions, such as
-[Native Debug](https://marketplace.visualstudio.com/items?itemName=webfreak.debug)
-to debug Ada. This section uses Native Debug to demonstrate how it works.
+Our extension already provides the [Native Debug](https://marketplace.visualstudio.com/items?itemName=webfreak.debug)
+to debug Ada code: this section will use it to demonstrate how Ada debugging works in VS Code.
 
 From the main menu, choose **Run** > **Add Configuration...**. You'll
 then see a dropdown for various predefined debugging configurations.
