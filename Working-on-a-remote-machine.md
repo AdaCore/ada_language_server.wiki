@@ -56,9 +56,8 @@ To be able to build, run or debug your program, just make sure to setup the need
 
 * VS Code documentation on Remote SSH development: https://code.visualstudio.com/docs/remote/ssh
 
-
 ## A short demo:
-[![A short demo](https://user-images.githubusercontent.com/6430719/185144980-68f01cc4-bb54-4aa4-a771-4a15effd29e3.jpg)](https://user-images.githubusercontent.com/6430719/185143727-4abd4eec-b0f5-41df-80c8-cb1d19c6a31c.mp4 "A short demo")
+[![A short demo](https://user-images.githubusercontent.com/6430719/185161414-03bcc74c-c43e-40f6-a6aa-8ef3f9b36f14.jpg)](https://user-images.githubusercontent.com/6430719/185160618-8268118c-085a-4777-94f7-f6447e649bb2.mp4 "A short demo")
 
 
 
