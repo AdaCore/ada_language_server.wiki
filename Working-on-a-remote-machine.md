@@ -1,3 +1,6 @@
+
+
+
 ## Prerequisites
 
 To successfully complete this tutorial, you must do the following:
@@ -52,6 +55,10 @@ To be able to build, run or debug your program, just make sure to setup the need
 * Another quick and simple tutorial: https://www.simplecode.io/blog/visual-studio-code-remote-ssh-quick-simple/
 
 * VS Code documentation on Remote SSH development: https://code.visualstudio.com/docs/remote/ssh
+
+
+## A short demo:
+[![A short demo](https://user-images.githubusercontent.com/6430719/185144980-68f01cc4-bb54-4aa4-a771-4a15effd29e3.jpg)](https://user-images.githubusercontent.com/6430719/185143727-4abd4eec-b0f5-41df-80c8-cb1d19c6a31c.mp4 "A short demo")
 
 
 
