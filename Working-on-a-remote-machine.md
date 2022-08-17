@@ -14,8 +14,7 @@ Extensions view (`Ctrl+Shift+X`).
 You can install it by searching for 'Remote - SSH' in the
 Extensions view (`Ctrl+Shift+X`).
 
-* Have an up and running SSH installation on both your host and remote platforms, allowing you to 
-connect to your remote machine from a regular console 
+* Have an up and running SSH installation on both your host and remote platforms
 (see the [extension's documentation](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh) for more information about SSH requirements)
 
 ## Configure your SSH targets
@@ -28,12 +27,31 @@ Now that you have the plugin installed you can configure it to connect to a serv
 
 You’ll use this information to create an SSH configuration file that VS Code can use to SSH to the server to sync files and execute code on your behalf.
 
-To do that, open the `Remote Explorer` view and click on the toolbar `Settings` button. This will ask you to select a SSH configuration file, which lists all the needed information to connect to your remote machines.
+To do that, open the `Remote Explorer` view and click on the toolbar `Configure` button. This will ask you to select a SSH configuration file, which lists all the needed information to connect to your remote machines.
 
-(insert screen of settings button)
+After saving your SSH configuration file, you should now see all the servers in the `Remote Explorer` view.
 
-After saving your SSH configuration file, you should now see all the servers in the `Remote Explorer` view. Just click on the `Connect to Host in New Window` to connect to the sever of your choice. If a passphrase is needed, VS Code will ask for it via an input dialog.
+<img width="387" alt="Capture d’écran 2022-08-17 à 14 28 34" src="https://user-images.githubusercontent.com/5286422/185121429-d5bf186b-3c71-419b-839b-bf56c123fb3d.png">
 
-(insert screen of connect button)
+## Connect to a remote machine
 
-Once you are connected, you will be able to open the workspace or folder of your choice and develop as if you were running VS Code locally!
+Just click on the `Connect to Host in New Window` to connect to the server of your choice. If a passphrase is needed, VS Code will ask for it via an input dialog. You can avoid typing your passphrase each time by following the instructions described [here](https://www.thegeekdiary.com/how-to-avoid-ssh-from-prompting-key-passphrase-for-passwordless-logins/).
+
+<img width="669" alt="Capture d’écran 2022-08-17 à 12 44 52" src="https://user-images.githubusercontent.com/5286422/185120003-afc525d8-053b-4363-b413-4eebb6c1cf18.png">
+
+Once you are connected, you will be able to open the workspace or folder of your choice and develop as if you were running VS Code locally.
+
+To be able to build, run or debug your program, just make sure to setup the needed environment on your remote machine in your `.bashrc` or your `.bash_profile` files (e.g: setup your *PATH* to point to the needed toolchain).
+
+**Note**: if you have any development extensions installed in VS Code, like the Ada extension, you will have to reinstall these extensions on your server through the `Extension Marketplace`. If you have already installed these extensions locally, when you search for them again, the `Marketplace` will say `Install on SSH: hostname`.
+
+## Useful links
+
+* Step-by-step tutorial on how to setup a Remote SSH dev environment: https://www.digitalocean.com/community/tutorials/how-to-use-visual-studio-code-for-remote-development-via-the-remote-ssh-plugin
+
+* Another quick and simple tutorial: https://www.simplecode.io/blog/visual-studio-code-remote-ssh-quick-simple/
+
+* VS Code documentation on Remote SSH development: https://code.visualstudio.com/docs/remote/ssh
+
+
+
