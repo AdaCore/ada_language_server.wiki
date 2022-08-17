@@ -31,3 +31,9 @@ You’ll use this information to create an SSH configuration file that VS Code c
 To do that, open the `Remote Explorer` view and click on the toolbar `Settings` button. This will ask you to select a SSH configuration file, which lists all the needed information to connect to your remote machines.
 
 (insert screen of settings button)
+
+After saving your SSH configuration file, you should now see all the servers in the `Remote Explorer` view. Just click on the `Connect to Host in New Window` to connect to the sever of your choice. If a passphrase is needed, VS Code will ask for it via an input dialog.
+
+(insert screen of connect button)
+
+Once you are connected, you will be able to open the workspace or folder of your choice and develop as if you were running VS Code locally!
