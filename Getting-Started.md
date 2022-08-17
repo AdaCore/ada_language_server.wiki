@@ -30,7 +30,8 @@ Extensions view (`Ctrl+Shift+X`).
 * Install the
 [Native Debug extension](https://marketplace.visualstudio.com/items?itemName=webfreak.debug)
 (Optional). You can install it by searching for 'native debug' in the
-Extensions view (`Ctrl+Shift+X`).
+Extensions view (`Ctrl+Shift+X`). Note that this extension is now installed by default on 
+newer versions of the extension.
 
 ### Ensure GNAT is installed
 
