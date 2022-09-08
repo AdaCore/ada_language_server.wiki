@@ -411,6 +411,15 @@ the JSON files to a `.vscode` folder in a new project folder
 (workspace) and change the names of the project file and
 executables as needed.
 
+Note that you can convert your `.vscode` folder into a workspace file (`.code-workspace` extension) if
+you need a [Multi-root Workspace](https://code.visualstudio.com/docs/editor/workspaces#_multiroot-workspaces).
+Multi-root workspaces allow to have workspaces containing multiple root folders: this is really useful for projects
+that import other projects for instance. 
+
+After creating a workspace file, the Ada extension will display a popup  to add all the source directories coming
+from imported projects to the workspace (if not listed in the workspace file yet):
+it will then allow you to navigate quickly among imported sources via the `Ctrl+P` key shortcut.
+
 ## Troubleshooting
 
 TBD
