@@ -17,7 +17,7 @@ To successfully complete this tutorial, you must do the following:
 You can install the Ada extension by searching for 'adacore' in the
 Extensions view (`Ctrl+Shift+X`).
 
-* Have a an installed GNAT toolchain for your platform (see [here](Getting-Started#ensure-gnat-is-installed) for more information on how to install it)
+* Have a an installed GNAT toolchain for your platform (see [here](Getting-Started#ensure-gnat-is-installed) for more information on how to install it).
 
 ## Example
 
