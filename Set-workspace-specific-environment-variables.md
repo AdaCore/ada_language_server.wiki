@@ -19,6 +19,30 @@ Extensions view (`Ctrl+Shift+X`).
 
 * Have a an installed GNAT toolchain for your platform (see [here](Getting-Started#ensure-gnat-is-installed) for more information on how to install it).
 
+## How to set environment variables
+
+Basically you just need to specify your environment variables and their associated values via the `terminal.integrated.env.*` VS Code settings in your workspace file (or your `settings.jso`n file), like in the following example:
+
+```
+	// Set a workspace-specific environment for Linux/OSX platforms.
+	"terminal.integrated.env.linux": {
+	        //  Set MAIN_NUMBER scenario variable to MAIN_2 directly from the environment
+		"MAIN_NUMBER": "MAIN_2",
+
+                //  Set custom GPR_PROJECT_PATH
+		"GPR_PROJECT_PATH": ".\\imported;${env:GPR_PROJECT_PATH}:"
+        },
+
+	// Set a workspace-specific environment for Windows
+	"terminal.integrated.env.windows": {
+		//  Set MAIN_NUMBER scenario variable to MAIN_2 directly from the environment
+		"MAIN_NUMBER": "MAIN_2",
+
+                //  Set custom GPR_PROJECT_PATH
+		"GPR_PROJECT_PATH": ".\\imported;${env:GPR_PROJECT_PATH}:"
+	}
+```
+
 ## Example
 
-TODO
+You can check the [Custom Env](https://github.com/AdaCore/ada_language_server/tree/master/integration/vscode/Code%20Samples/custom_env) code sample in this repository. This code sample shows how to edit the needed VS Code settings in order to set custom environment variables that are specific to your workspace.
