@@ -45,4 +45,4 @@ Basically you just need to specify your environment variables and their associat
 
 ## Example
 
-You can check the [Custom Env](https://github.com/AdaCore/ada_language_server/tree/master/integration/vscode/Code%20Samples/custom_env) code sample in this repository. This code sample shows how to edit the needed VS Code settings in order to set custom environment variables that are specific to your workspace.
+You can check the [Custom Env](https://github.com/AdaCore/ada_language_server/tree/master/integration/vscode/Code%20Samples/custom_env) code sample in this repository to have an example of workspace that sets a custom environment.
