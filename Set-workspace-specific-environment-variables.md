@@ -21,7 +21,7 @@ Extensions view (`Ctrl+Shift+X`).
 
 ## How to set environment variables
 
-Basically you just need to specify your environment variables and their associated values via the `terminal.integrated.env.*` VS Code settings in your workspace file (or your `settings.jso`n file), like in the following example:
+Basically you just need to specify your environment variables and their associated values via the `terminal.integrated.env.*` VS Code settings in your workspace file (or your `settings.json` file), like in the following example:
 
 ```
 	// Set a workspace-specific environment for Linux/OSX platforms.
