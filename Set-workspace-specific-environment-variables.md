@@ -30,7 +30,7 @@ Basically you just need to specify your environment variables and their associat
 		"MAIN_NUMBER": "MAIN_2",
 
                 //  Set custom GPR_PROJECT_PATH
-		"GPR_PROJECT_PATH": ".\\imported;${env:GPR_PROJECT_PATH}:"
+		"GPR_PROJECT_PATH": "${workspaceFolder}/imported:${env:GPR_PROJECT_PATH}:"
         },
 
 	// Set a workspace-specific environment for Windows
@@ -39,7 +39,7 @@ Basically you just need to specify your environment variables and their associat
 		"MAIN_NUMBER": "MAIN_2",
 
                 //  Set custom GPR_PROJECT_PATH
-		"GPR_PROJECT_PATH": ".\\imported;${env:GPR_PROJECT_PATH}:"
+		"GPR_PROJECT_PATH": "${workspaceFolder}\\imported;${env:GPR_PROJECT_PATH}:"
 	}
 ```
 
