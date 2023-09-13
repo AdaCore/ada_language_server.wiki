@@ -73,9 +73,9 @@ The `code .` command opens VS Code in the current working folder, which
 becomes your "workspace". As you go through the tutorial, you will create
 three files in a .vscode folder in the workspace:
 
-* tasks.json (compiler build settings)
-* launch.json (debugger settings)
-* settings.json (project file path and other settings)
+* `tasks.json` (compiler build settings)
+* `launch.json` (debugger settings)
+* `settings.json` (project file path and other settings)
 
 ### Create a project file
 
