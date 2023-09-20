@@ -27,12 +27,6 @@ Extensions view (`Ctrl+Shift+X`).
 
   ![Ada extension](media/ada-extension.png)
 
-* Install the
-[Native Debug extension](https://marketplace.visualstudio.com/items?itemName=webfreak.debug)
-(Optional). You can install it by searching for 'native debug' in the
-Extensions view (`Ctrl+Shift+X`). Note that this extension is now installed by default on 
-newer versions of the extension.
-
 ### Ensure GNAT is installed
 
 Although you'll use VS Code to edit your source code, you'll compile the
@@ -276,57 +270,24 @@ type **Preferences: Open Keyboard Shortcuts (JSON)**
 
 ## Debug hello_world.adb
 
-Next, you'll create a `launch.json` file to configure VS Code to launch
-the GDB debugger when you press `F5` to debug the program.
+Let's try to debug our program now.
 
-Our extension already provides the [Native Debug](https://marketplace.visualstudio.com/items?itemName=webfreak.debug)
-to debug Ada code: this section will use it to demonstrate how Ada debugging works in VS Code.
+The [ms-vscode.cpptools](https://github.com/microsoft/vscode-cpptools) extension
+is automatically installed along with this extension, allowing to use its
+integration for GDB to debug Ada code.
 
-From the main menu, choose **Run** > **Add Configuration...**. You'll
-then see a dropdown for various predefined debugging configurations.
-Choose `GDB` (`LLDB` could also work).
+The extension provides default debug configurations for all the mains of your
+project. You can debug the executable of your choice by opening the
+`Run and Debug` panel and then by clicking on the `Run and Debug` button.
+You can also run directly the `Debug: Start Debugging` command instead of using the UI. In some circumstances the UI may offer a selection of languages, in which case select `Ada`.
+The extension will then propose you to select the main you want to debug if your project contains several mains.
 
-VS Code creates a launch.json file, opens it in the editor:
+If you want to customize GDB's behavior or if you need to add custom arguments, you
+will have to create a `launch.json` file: this can be done through the
+`create a launch.json file` link button in the `Run and Debug` panel or directly via
+the `Debug: Add Configuration` command. 
 
-```json
-{
-    "version": "0.2.0",
-    "configurations": [
-        {
-            "name": "Debug",
-            "type": "gdb",
-            "request": "launch",
-            "target": "./bin/executable",
-            "cwd": "${workspaceRoot}",
-            "valuesFormatting": "parseText"
-        }
-    ]
-}
-```
-
-In the JSON above, `target` specifies the program you want to debug.
-Replace its value with the executable file name (`".objs/hello_world"`
-in our case). To make sure that target binary is up to date, add
-`preLaunchTask` into the configuration:
-
-```json
-{
-    "version": "0.2.0",
-    "configurations": [
-        {
-            "name": "Debug",
-            "type": "gdb",
-            "request": "launch",
-            "target": "./bin/executable",
-            "cwd": "${workspaceRoot}",
-            "valuesFormatting": "parseText",
-            "preLaunchTask": "ada: Build current project",
-        }
-    ]
-}
-```
-
-Let's replace `hello_world.adb` with something more complex:
+Now let's replace `hello_world.adb` with something more complex:
 
 ```ada
 with Ada.Text_IO;
@@ -345,7 +306,7 @@ begin
 end Hello_World;
 ```
 
-By default, the Native Debug extension won't add any breakpoints to
+By default, the `ms-vscode.cpptools` extension won't add any breakpoints to
 your source code. Let's put a breakpoint to the line with `Print` call.
 To do this switch to the `hello_world.adb` tab in the code editor,
 putting the insertion point somewhere on the `Print` statement,
