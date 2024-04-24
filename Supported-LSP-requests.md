@@ -58,7 +58,7 @@
 | `textDocument/onTypeFormatting`       | :white_check_mark: |           |
 | `textDocument/rename`                 | :white_check_mark: |           |
 | `textDocument/prepareRename`          | :white_check_mark: |           |
-| `textDocument/foldingRange`           | :white_check_mark: |           |
+| `textDocument/foldingRange`           | :white_check_mark: | :turtle:  |
 | `textDocument/prepareCallHierarchy`   | :white_check_mark: |           |
 | `callHierarchy/incomingCalls`         | :white_check_mark: |           |
 | `callHierarchy/outgoingCalls`         | :white_check_mark: |           |
