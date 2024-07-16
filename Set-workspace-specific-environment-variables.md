@@ -24,7 +24,16 @@ Extensions view (`Ctrl+Shift+X`).
 Basically you just need to specify your environment variables and their associated values via the `terminal.integrated.env.*` VS Code settings in your workspace file (or your `settings.json` file), like in the following example:
 
 ```
-	// Set a workspace-specific environment for Linux/OSX platforms.
+	// Set a workspace-specific environment for OSX platforms.
+	"terminal.integrated.env.osx": {
+	        //  Set MAIN_NUMBER scenario variable to MAIN_2 directly from the environment
+		"MAIN_NUMBER": "MAIN_2",
+
+                //  Set custom GPR_PROJECT_PATH
+		"GPR_PROJECT_PATH": "${workspaceFolder}/imported:${env:GPR_PROJECT_PATH}:"
+        },
+
+	// Set a workspace-specific environment for Linux platforms.
 	"terminal.integrated.env.linux": {
 	        //  Set MAIN_NUMBER scenario variable to MAIN_2 directly from the environment
 		"MAIN_NUMBER": "MAIN_2",
