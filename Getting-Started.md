@@ -1,7 +1,7 @@
 # Using Ada in VS Code
 
 In this tutorial, you will configure Visual Studio Code to use the GCC
-Ada compiler (gnat) and GDB debugger on Linux, Windows or Mac OS X. GCC
+Ada compiler (GNAT) and GDB debugger on Linux, Windows or Mac OS X. GCC
 stands for GNU Compiler Collection; GNAT is GNU Ada Translator in GCC;
 GPRbuild is a multi-language builder; GDB is the GNU debugger.
 
@@ -18,37 +18,26 @@ ada_language_server
 
 To successfully complete this tutorial, you must do the following:
 
- * Install [Visual Studio Code](https://code.visualstudio.com/download).
+* Install [Visual Studio Code](https://code.visualstudio.com/download).
 
 * Install the
-[Ada extension for VS Code](https://marketplace.visualstudio.com/items?itemName=AdaCore.ada).
-You can install the Ada extension by searching for 'adacore' in the
+[Ada & SPARK extension for VS Code](https://marketplace.visualstudio.com/items?itemName=AdaCore.ada).
+You can install the extension by searching for 'adacore' in the
 Extensions view (`Ctrl+Shift+X`).
 
-  ![Ada extension](media/ada-extension.png)
+  ![Ada & SPARK extension](media/ada-extension.png)
 
 ### Ensure GNAT is installed
 
 Although you'll use VS Code to edit your source code, you'll compile the
 source code using the GNAT compiler. You'll also use GDB to debug and
 [gprbuild](https://docs.adacore.com/gprbuild-docs/html/gprbuild_ug/building_with_gprbuild.html)
-to build aplications or libraries. These tools are not installed by default,
+to build applications or libraries. These tools are not installed by default,
 so you have to install them. Fortunately, that's easy.
 
-* On Linux, install packages from the system repository
+If you are an [AdaCore](https://www.adacore.com/) customer, log into your account on [GNAT Tracker](https://support.adacore.com/csm) to download the tools available in your subscription.
 
-      sudo install gnat gprbuild gdb
-
-* On Windows, setup [MSYS2](https://www.msys2.org/) and then install
-`mingw-w64-gcc-ada`, `mingw-w64-gprbuild`, `mingw-w64-gdb` packages.
-
-      pacman -S mingw-w64-gcc-ada mingw-w64-gprbuild mingw-w64-gdb
-
-* On Mac OS X, install GNAT GCC Mac OS X as
-[described here](https://sourceforge.net/projects/gnuada/files/GNAT_GCC%20Mac%20OS%20X/11.1.0/native/)
-
-      installer -pkg gcc-11.1.0-x86_64-apple-darwin15.pkg
-      export PATH=/opt/gcc-11.1.0/bin:$PATH
+Otherwise, Ada & SPARK tools are available to the community through different channels listed [here](https://github.com/AdaCore/ada_language_server/tree/master/integration/vscode/ada#getting-additional-tools).
 
 ## Create Hello World
 
@@ -64,20 +53,15 @@ commands:
     code .
 
 The `code .` command opens VS Code in the current working folder, which
-becomes your "workspace". As you go through the tutorial, you will create
-three files in a .vscode folder in the workspace:
-
-* `tasks.json` (compiler build settings)
-* `launch.json` (debugger settings)
-* `settings.json` (project file path and other settings)
+becomes your "workspace".
 
 ### Create a project file
 
 The
 [GNAT project file](https://docs.adacore.com/gprbuild-docs/html/gprbuild_ug/gnat_project_manager.html)
 allows you to manage complex builds involving a number of source files,
-directories, and options for different system configurations. It's
-recomended to create a project file even for simplest Ada project.
+directories, and options for different system configurations. It is
+recommended to create a project file even for the simplest Ada project.
 
 In the File Explorer title bar, select **New File** and name the file
 `hello_world.gpr`.
@@ -131,15 +115,26 @@ the **Run** view later in this tutorial. You can find out more about the
 other views in the VS Code
 [User Interface documentation](https://code.visualstudio.com/docs/getstarted/userinterface).
 
-### Currect project file configuration
+### Current project file configuration
 
 It's important to configure the current project file setting. Open
-**Settings View** wiht menu **File** > **Preferences** > **Settings**
-(`Ctrl+Comma`), select **Workspace** tab, click **Extensions/Ada**
-and scroll to the **Project File** input field. Type `hello_world.gpr`
+**Settings View** with menu **File** > **Preferences** > **Settings**
+(`Ctrl+Comma`), select **Workspace** tab, click **Extensions/Ada & SPARK**
+and find the **Project File** input field. Type `hello_world.gpr`
 value.
 
 ![Ada Settings View](media/settings.png)
+
+### Environment configuration
+
+On first use, you may see the following warnings:
+
+```
+The project was loaded, but no Ada runtime found. Please check the installation of the Ada compiler.
+can't find a toolchain for the following configuration: language 'Ada', target 'x86_64-linux', default runtime
+```
+
+This means that the GNAT compiler installation is not visible to VS Code. You can address this by setting up the `PATH` environment variable prior to opening VS Code, or by using the VS Code setting `terminal.integrated.env.[linux|windows|osx]`. Both methods are documented [on the extension's main page](https://github.com/AdaCore/ada_language_server/tree/master/integration/vscode/ada#environment-setup).
 
 ### Explore IntelliSense
 
@@ -157,24 +152,20 @@ the subprogram requires.
 
 ## Build hello_world
 
-To build a simple project, you can use the `ada: Build current project` 
+To build a simple project, you can use the `ada: Build current project`
 predefined task. Predefined tasks are VS Code tasks that are created
 by the extension itself.
 
 To do that, just invoke the VS Code `Command Palette` via the 'Ctrl+Shift+B'
 shortcut (or `Cmd+Shift+B` on Mac OS): then search for the `Run Task`
-command and type `gprbuild`. Clicking on the `gprbuild` entry will show
-you all the gprbuild related tasks, in particular the `ada: Build current project`
+command and type `ada`. Clicking on the `ada` entry will show
+you all the Ada related tasks, in particular the `ada: Build current project`
 one. Select it and press ENTER (or click on it) to actually build your project.
 
-If your are dealing with a complex project, that requires different build steps or 
-more advanved options, you can create a custom `tasks.json` file to tell VS Code 
+If your are dealing with a complex project, that requires different build steps or
+more advanced options, you can create a custom `tasks.json` file to tell VS Code
 how to build (compile) the program. This task will invoke the `gprbuild` tool to
 create an executable file from the source code.
-
-It's important to have `hello_world.adb` open in the editor because
-the next step uses the active file in the editor for context to create
-the build task in the next step.
 
 From the main menu, choose **Terminal** > **Configure Default Build Task**.
 A dropdown appears showing various predefined build tasks for Ada compilers.
@@ -187,21 +178,26 @@ Your new `tasks.json` file should look similar to the JSON below:
 
 ```json
 {
-	"version": "2.0.0",
-	"tasks": [
-		{
-			"type": "gprbuild",
-			"projectFile": "${config:ada.projectFile}",
-			"problemMatcher": [
-				"$ada"
-			],
-			"label": "ada: Build current project",
-			"group": {
-				"kind": "build",
-				"isDefault": true
-			}
-		}
-	]
+   "version": "2.0.0",
+   "tasks": [
+      {
+         "type": "ada",
+         "command": "gprbuild",
+         "args": [
+            "${command:ada.gprProjectArgs}",
+            "-cargs:ada",
+            "-gnatef"
+         ],
+         "problemMatcher": [
+            "$ada"
+         ],
+         "group": {
+            "kind": "build",
+            "isDefault": true
+         },
+         "label": "ada: Build current project"
+      }
+   ]
 }
 ```
 
@@ -213,8 +209,8 @@ is `gprbuild`. The `args` array specifies the command-line arguments
 that will be passed to `gprbuild`. These arguments must be specified
 in the order expected by the tool.
 
-This task tells `gprbuild` to take the project file name from settings
-(`${config:ada.projectFile}`), compile it, and create an executable file
+This task tells `gprbuild` to take the project filename and associated scenario variables from the VS Code settings
+(`${command:ada.gprProjectArgs}`), compile the project, and create an executable file
 according to project file rules, resulting in `hello_world` for our example.
 
 The `label` value is what you will see in the tasks list; you can name
@@ -259,6 +255,7 @@ a keyboard shortcut for this task. To create one:
 type **Preferences: Open Keyboard Shortcuts (JSON)**
 
 * Append this to the shortcut list:
+
   ```json
     {
         "key": "alt+v",
@@ -283,9 +280,11 @@ You can also run directly the `Debug: Start Debugging` command instead of using 
 The extension will then propose you to select the main you want to debug if your project contains several mains.
 
 If you want to customize GDB's behavior or if you need to add custom arguments, you
-will have to create a `launch.json` file: this can be done through the
-`create a launch.json file` link button in the `Run and Debug` panel or directly via
-the `Debug: Add Configuration` command. 
+will have to create a `launch.json` file: this can be done by click the gear icon
+on the right side of one of the debug configurations proposed by the menu.
+Alternatively, you can click the
+`create a launch.json file` link button in the `Run and Debug` panel or use
+the `Debug: Add Configuration` command.
 
 Now let's replace `hello_world.adb` with something more complex:
 
@@ -306,8 +305,8 @@ begin
 end Hello_World;
 ```
 
-By default, the `ms-vscode.cpptools` extension won't add any breakpoints to
-your source code. Let's put a breakpoint to the line with `Print` call.
+By default, no breakpoints are added to
+your source code. Let's put a breakpoint on the line with `Print` call.
 To do this switch to the `hello_world.adb` tab in the code editor,
 putting the insertion point somewhere on the `Print` statement,
 and pressing `F9`. A red dot appears in the gutter on the left
@@ -367,28 +366,38 @@ Now you're ready to start stepping through the code.
 ## Reusing your Ada configuration
 
 VS Code is now configured to use Ada. The configuration applies to
-the current workspace. To reuse the configuration, just copy
-the JSON files to a `.vscode` folder in a new project folder
+the current workspace. To reuse the configuration for another project, just copy
+the `.vscode` folder into the other project folder
 (workspace) and change the names of the project file and
 executables as needed.
 
 Note that you can convert your `.vscode` folder into a workspace file (`.code-workspace` extension) if
 you need a [Multi-root Workspace](https://code.visualstudio.com/docs/editor/workspaces#_multiroot-workspaces).
 Multi-root workspaces allow to have workspaces containing multiple root folders: this is really useful for projects
-that import other projects for instance. 
-
-After creating a workspace file, the Ada extension will display a popup  to add all the source directories coming
-from imported projects to the workspace (if not listed in the workspace file yet):
-it will then allow you to navigate quickly among imported sources via the `Ctrl+P` key shortcut.
+that import other projects for instance. When loading such a project, the Ada extension will display a popup offering to automatically add all the source directories coming
+from imported projects to the workspace.
+That would then allow you to navigate quickly among imported sources via the `Ctrl+P` key shortcut.
 
 ## Troubleshooting
 
-TBD
+If you encounter issues while using Ada in VS Code, you may find useful information in the logs available in the **Output** view of VS Code. The logs can be accessed using the following commands:
+
+* `Ada: Show extension output`
+* `Ada: Show Ada Language Server output`
+* `Ada: Show GPR Language Server output`
+
+Verbosity of the language server outputs can be increased with the following settings:
+
+```json
+{
+   "ada.trace.server": "verbose",
+   "gpr.trace.server": "verbose"
+}
+```
+
+You can report bugs via the `Help: Report Issue` command in VS Code, or by [opening an issue on GitHub](https://github.com/AdaCore/ada_language_server/issues/new?assignees=&labels=bug&projects=&template=bug-report.yaml&title=%5BBug%5D%3A+).
 
 ## Next steps
 
  * Explore the
    [VS Code User Guide](https://code.visualstudio.com/docs/editor/codebasics).
- * Create a new workspace, copy your `.json` files to it, adjust
-   the necessary settings for the new workspace path, program name,
-   and so on, and start coding!
