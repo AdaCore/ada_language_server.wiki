@@ -64,6 +64,9 @@
 | `callHierarchy/outgoingCalls`         | :white_check_mark: |             |                    |
 | `textDocument/semanticTokens/full`    | :white_check_mark: | :turtle:    |                    |
 | `textDocument/semanticTokens/range`   | :white_check_mark: | :rabbit2:   |                    |
+| `textDocument/prepareTypeHierarchy`   | :white_check_mark: | :turtle:    |                    |
+| `typeHierarchy/supertypes`            | :white_check_mark: | :turtle:    |                    |
+| `typeHierarchy/subtypes`              | :white_check_mark: | :turtle:    |                    |
 
 [OOE]: #out-of-order-execution "Out of Order Execution"
 
