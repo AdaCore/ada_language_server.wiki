@@ -1,5 +1,4 @@
-
-
+# Working on a remote machine
 
 ## Prerequisites
 
