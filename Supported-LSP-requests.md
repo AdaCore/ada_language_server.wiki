@@ -53,9 +53,9 @@
 | `documentLink/resolve`                |                    |             |                    |
 | `textDocument/documentColor`          |                    |             |                    |
 | `textDocument/colorPresentation`      |                    |             |                    |
-| `textDocument/formatting`             | :white_check_mark: |             |                    |
-| `textDocument/rangeFormatting`        | :white_check_mark: |             |                    |
-| `textDocument/onTypeFormatting`       | :white_check_mark: |             |                    |
+| `textDocument/formatting`             | :white_check_mark: |             | :white_check_mark: |
+| `textDocument/rangeFormatting`        | :white_check_mark: |             | :white_check_mark: |
+| `textDocument/onTypeFormatting`       | :white_check_mark: |             | :white_check_mark: |
 | `textDocument/rename`                 | :white_check_mark: |             |                    |
 | `textDocument/prepareRename`          | :white_check_mark: |             |                    |
 | `textDocument/foldingRange`           | :white_check_mark: | :turtle:    |                    |
